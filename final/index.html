@@ -49,10 +49,7 @@
           aria-live="polite"
         ></p>
 
-        <div
-          id="product-grid"
-          class="product-grid"
-        ></div>
+        <div id="product-grid" class="product-grid"></div>
       </section>
 
       <aside
@@ -68,13 +65,31 @@
           <h3>Checkout</h3>
 
           <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required />
+          <input
+            type="text"
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+          />
 
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" autocomplete="email" required />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+          />
 
           <label for="address">Shipping Address</label>
-          <textarea id="address" name="address" rows="2" autocomplete="street-address" required></textarea>
+          <textarea
+            id="address"
+            name="address"
+            rows="2"
+            autocomplete="street-address"
+            required
+          ></textarea>
 
           <button type="submit" id="checkout-btn">Place Order</button>
           <p
@@ -92,5 +107,45 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+      {
+        const catalog = document.querySelector("#product-grid");
+
+        function groupProductCards() {
+          const cards = catalog.querySelectorAll(":scope > .product-card");
+          if (cards.length === 0) return;
+
+          const categories = new Map();
+          for (const card of cards) {
+            const category = card.querySelector(".product-category").textContent;
+            if (!categories.has(category)) categories.set(category, []);
+            categories.get(category).push(card);
+          }
+
+          const sections = document.createDocumentFragment();
+          const categoryNames = [...categories.keys()].sort((a, b) => a.localeCompare(b));
+          for (const category of categoryNames) {
+            const section = document.createElement("section");
+            section.className = "product-category-section";
+
+            const heading = document.createElement("h3");
+            heading.textContent = category.replaceAll("-", " ");
+
+            const grid = document.createElement("div");
+            grid.className = "category-products";
+            grid.append(...categories.get(category));
+            section.append(heading, grid);
+            sections.append(section);
+          }
+
+          catalog.replaceChildren(sections);
+        }
+
+        // The existing renderer replaces the catalog's children after each filter or sort.
+        const observer = new MutationObserver(groupProductCards);
+        observer.observe(catalog, { childList: true });
+        groupProductCards();
+      }
+    </script>
   </body>
 </html>
