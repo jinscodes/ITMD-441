@@ -116,7 +116,8 @@ const cart = {
 
     existingItem.quantity -= 1;
     if (existingItem.quantity <= 0) {
-      this.items = this.items.filter((item) => item.id !== id);
+      this.removeItem(id);
+      return;
     }
 
     this.render();
