@@ -74,14 +74,15 @@ const cart = {
    * of this exact find-or-push pattern, applied to a different scenario.
    */
   addItem(product) {
-    const existingItem = this.items.find((item) => item.id === product.id);
+    const { id, name } = product;
+    const existingItem = this.items.find((item) => item.id === id);
 
     if (existingItem) {
       existingItem.quantity += 1;
     } else {
       this.items.push({
-        id: product.id,
-        name: product.name,
+        id,
+        name,
         price: effectivePrice(product),
         quantity: 1,
       });
