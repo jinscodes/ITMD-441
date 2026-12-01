@@ -146,7 +146,7 @@ const cart = {
    */
   getTotal() {
     return this.items.reduce(
-      (sum, item) => sum + item.price * item.quantity,
+      (total, { price, quantity }) => total + price * quantity,
       0,
     );
   },
@@ -161,7 +161,7 @@ const cart = {
    * instead of price times quantity.
    */
   getItemCount() {
-    return this.items.reduce((sum, item) => sum + item.quantity, 0);
+    return this.items.reduce((count, { quantity }) => count + quantity, 0);
   },
 
   // Provided for you — this turns your `items` array into the actual HTML
