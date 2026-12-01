@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mini Store — Capstone Reference</title>
+    <title>Mini Store</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -23,35 +23,37 @@
     </header>
 
     <main>
-      <section class="controls" aria-label="Filter and sort products">
-        <div class="control-group">
-          <label for="category-filter">Category</label>
-          <select id="category-filter">
-            <option value="all">All categories</option>
-          </select>
-        </div>
-        <div class="control-group">
-          <label for="sort-select">Sort by price</label>
-          <select id="sort-select">
-            <option value="default">Default order</option>
-            <option value="asc">Price: Low to High</option>
-            <option value="desc">Price: High to Low</option>
-          </select>
-        </div>
+      <section class="catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Products</h2>
+        <section class="controls" aria-label="Filter and sort products">
+          <div class="control-group">
+            <label for="category-filter">Category</label>
+            <select id="category-filter">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="sort-select">Sort by price</label>
+            <select id="sort-select">
+              <option value="default">Default order</option>
+              <option value="asc">Price: Low to High</option>
+              <option value="desc">Price: High to Low</option>
+            </select>
+          </div>
+        </section>
+
+        <p
+          id="status-message"
+          class="status-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div
+          id="product-grid"
+          class="product-grid"
+        ></div>
       </section>
-
-      <p
-        id="status-message"
-        class="status-message"
-        role="status"
-        aria-live="polite"
-      ></p>
-
-      <section
-        id="product-grid"
-        class="product-grid"
-        aria-label="Products"
-      ></section>
 
       <aside
         id="cart-panel"
@@ -66,13 +68,13 @@
           <h3>Checkout</h3>
 
           <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" required />
+          <input type="text" id="name" name="name" autocomplete="name" required />
 
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" required />
+          <input type="email" id="email" name="email" autocomplete="email" required />
 
           <label for="address">Shipping Address</label>
-          <textarea id="address" name="address" rows="2" required></textarea>
+          <textarea id="address" name="address" rows="2" autocomplete="street-address" required></textarea>
 
           <button type="submit" id="checkout-btn">Place Order</button>
           <p
