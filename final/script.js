@@ -114,12 +114,12 @@ const cart = {
       return;
     }
 
-    existingItem.quantity -= 1;
-    if (existingItem.quantity <= 0) {
+    if (existingItem.quantity <= 1) {
       this.removeItem(id);
       return;
     }
 
+    existingItem.quantity -= 1;
     this.render();
   },
 
